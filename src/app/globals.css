@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+:root {
+  --color-ink: #16233d;
+  --color-ink-soft: #253758;
+  --color-paper: #edefe5;
+  --color-paper-light: #faf9f3;
+  --color-paper-dim: #e2e4d8;
+  --color-stamp: #b3372b;
+  --color-stamp-dark: #8f2b21;
+  --color-ledger: #3c6e47;
+  --color-ledger-light: #eef2ea;
+  --color-gold: #c9a227;
+  --color-slate: #5b6472;
+  --color-line: #cbcfc0;
+}
+
+@theme inline {
+  --color-ink: var(--color-ink);
+  --color-ink-soft: var(--color-ink-soft);
+  --color-paper: var(--color-paper);
+  --color-paper-light: var(--color-paper-light);
+  --color-paper-dim: var(--color-paper-dim);
+  --color-stamp: var(--color-stamp);
+  --color-stamp-dark: var(--color-stamp-dark);
+  --color-ledger: var(--color-ledger);
+  --color-ledger-light: var(--color-ledger-light);
+  --color-gold: var(--color-gold);
+  --color-slate: var(--color-slate);
+  --color-line: var(--color-line);
+
+  --font-display: var(--font-display);
+  --font-numeral: var(--font-numeral);
+  --font-body: var(--font-body);
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+::selection {
+  background: var(--color-stamp);
+  color: var(--color-paper-light);
+}
+
+/* tabular numerals everywhere money/stats appear */
+.font-numeral {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  letter-spacing: 0.01em;
+}
+
+summary {
+  -webkit-tap-highlight-color: transparent;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-stamp);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
