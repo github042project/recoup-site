@@ -21,7 +21,7 @@ export function FinalCTA() {
           </p>
         </div>
         <a
-          href="#pricing"
+          href="#run-audit"
           className="shrink-0 rounded-full bg-stamp px-7 py-4 text-base font-semibold text-paper-light shadow-[0_10px_28px_-8px_rgba(179,55,43,0.6)] transition hover:bg-stamp-dark"
         >
           Run my audit

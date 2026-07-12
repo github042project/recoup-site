@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { heroLedger, type LedgerItem } from "@/lib/data";
 import { Money } from "@/components/ui/Money";
 import { StampMark } from "./StampMark";
@@ -67,8 +67,34 @@ export function LedgerDemo() {
     });
   }, [status]);
 
+  // auto-run when a link elsewhere on the page sends the visitor here
+  // specifically to see the audit happen (e.g. the final CTA). Anchor
+  // clicks on the same page don't remount this component, only change
+  // the hash, so a plain mount check isn't enough — listen for it too.
+  // A ref keeps this wired up once on mount (not on every status change,
+  // which would otherwise re-fire the check and restart a finished audit).
+  const runAuditRef = useRef(runAudit);
+  useEffect(() => {
+    runAuditRef.current = runAudit;
+  }, [runAudit]);
+
+  useEffect(() => {
+    function trigger() {
+      if (window.location.hash === "#run-audit") runAuditRef.current();
+    }
+    const initial = setTimeout(trigger, 500);
+    window.addEventListener("hashchange", trigger);
+    return () => {
+      clearTimeout(initial);
+      window.removeEventListener("hashchange", trigger);
+    };
+  }, []);
+
   return (
-    <div className="rounded-xl border border-line bg-paper-light shadow-[0_1px_0_0_rgba(22,35,61,0.05),0_24px_60px_-32px_rgba(22,35,61,0.4)]">
+    <div
+      id="run-audit"
+      className="rounded-xl border border-line bg-paper-light shadow-[0_1px_0_0_rgba(22,35,61,0.05),0_24px_60px_-32px_rgba(22,35,61,0.4)]"
+    >
       <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-4 sm:px-6">
         <div className="min-w-0">
           <p className="font-numeral text-[11px] uppercase tracking-[0.16em] text-slate">
