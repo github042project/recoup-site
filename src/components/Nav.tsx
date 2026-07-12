@@ -1,12 +1,5 @@
 import { Container } from "@/components/ui/Container";
 
-const links = [
-  { href: "#how-it-works", label: "How it works" },
-  { href: "#trust", label: "Trust & security" },
-  { href: "#pricing", label: "Pricing" },
-  { href: "#faq", label: "FAQ" },
-];
-
 export function Nav() {
   return (
     <header className="border-b border-line/70">
@@ -33,22 +26,11 @@ export function Nav() {
           </svg>
           Recoup
         </a>
-        <nav className="hidden items-center gap-8 md:flex">
-          {links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-sm text-slate transition hover:text-ink"
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
         <a
-          href="#pricing"
-          className="rounded-full border border-ink px-4 py-2.5 text-sm font-medium text-ink transition hover:bg-ink hover:text-paper-light"
+          href="#faq"
+          className="text-sm text-slate transition hover:text-ink"
         >
-          Get started
+          FAQ
         </a>
       </Container>
     </header>

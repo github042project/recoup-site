@@ -23,9 +23,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Recoup — We only get paid when you save money",
+  title: "Recoup — Track every subscription in one ledger",
   description:
-    "Recoup finds every subscription you're paying for, cancels the ones you forgot, and negotiates the rest down. No monthly fee — we take a cut only when we save you money.",
+    "A free, local-only subscription tracker. Add what you're paying for, see the totals, and mark things canceled once you've actually canceled them. No account, no bank linking, no data leaves your browser.",
   icons: { icon: "/icon.svg" },
 };
 
